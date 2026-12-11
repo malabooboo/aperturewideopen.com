@@ -5,6 +5,7 @@ import {ModalService} from '../services/modal.service';
 
 @Component({
   selector: 'section-portfolio',
+  standalone: false,
   templateUrl: './section-portfolio.component.ng.html',
   styleUrls: ['./section-portfolio.component.scss'],
   providers: [ModalService]

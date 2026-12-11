@@ -13,6 +13,9 @@ $color-modal-background: #f6f6f6;
 }
 
 .modal-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: fixed;
   z-index: 40;
   visibility: hidden;
@@ -50,14 +53,14 @@ $color-modal-background: #f6f6f6;
   margin: 0 auto;
   // padding: 0 10px 10px 10px;
   width: 100%;
-  height: 100%;
+  // height: 100%;
   background: $color-modal-background;
   cursor: auto;
 
   @include tablet {
     // padding: 0 40px 40px 40px;
     width: 95%;
-    height: 98%;
+    // height: 98%;
   }
 }
 

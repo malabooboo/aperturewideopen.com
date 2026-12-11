@@ -18,6 +18,7 @@ const VISUAL_OFFSET = 120;
 
 @Component({
   selector: 'app',
+  standalone: false,
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   encapsulation: ViewEncapsulation.None

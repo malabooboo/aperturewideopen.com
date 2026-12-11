@@ -30,7 +30,9 @@
 .video {
   position: relative;
   overflow: hidden;
+  display: flex;
   justify-content: center;
+  align-items: center;
   box-sizing: border-box;
   margin: 0 1px 1px 0;
   width: 100%;
@@ -50,9 +52,11 @@
   }
 
   img {
-    position: absolute;
-    top: -12px;
+    // position: absolute;
+    // top: -12px;
+    // width: 100%;
     width: 100%;
+    object-fit: cover;
     opacity: 1;
     transition: opacity .3s ease-out, transform .3s ease-out;
     transform: scale(1);
@@ -97,12 +101,13 @@
 
 .modal {
   p {
+    margin-top: 10px;
     padding: 0 20px;
   }
 }
 
 .headings {
-  margin-bottom: 10px;
+  // margin-bottom: 10px;
   padding: 20px;
   // margin-left: -40px;
   // padding: 10px 40px 20px 40px;

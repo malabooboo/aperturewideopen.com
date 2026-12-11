@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 
 @Component({
   selector: 'section-about',
+  standalone: false,
   templateUrl: './section-about.component.html',
   styleUrls: ['./section-about.component.scss']
 })

@@ -3,10 +3,10 @@
      class="modal-content close-element">
   <div class="modal-content-inner">
     <div [ngClass]="{'shown': modaltype=='video'}" class="video-container">
-      <iframe #youtubeIframe class="youtube-iframe" frameborder="0" allowfullscreen></iframe>
+      <iframe #youtubeIframe class="youtube-iframe" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     <div [ngClass]="{'shown': modaltype=='photo'}" class="photo-container">
-      <img #imgEl>
+      <img #imgEl alt="">
     </div>
     <ng-content></ng-content>
     <a (click)="closeModal($event)"

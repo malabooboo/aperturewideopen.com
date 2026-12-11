@@ -25,6 +25,7 @@
 !.vscode/extensions.json
 
 # misc
+/.angular/cache
 /.sass-cache
 /connect.lock
 /coverage
@@ -32,6 +33,7 @@
 npm-debug.log
 testem.log
 /typings
+*.cache
 
 # e2e
 /e2e/*.js

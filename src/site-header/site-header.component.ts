@@ -13,6 +13,7 @@ import {SectionService} from '../services/section.service';
 
 @Component({
   selector: 'site-header',
+  standalone: false,
   templateUrl: './site-header.component.html',
   styleUrls: ['./site-header.component.scss']
 })

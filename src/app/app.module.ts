@@ -1,7 +1,7 @@
 import {NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {ScrollToModule} from 'ng2-scroll-to';
+import {ScrollToDirective} from '../shared/scroll-to/scroll-to.directive';
 
 import {SectionAboutComponent} from '../section-about/section-about.component';
 import {SectionContactComponent} from '../section-contact/section-contact.component';
@@ -23,7 +23,7 @@ import {AppComponent} from './app.component';
   ],
   imports: [
     BrowserModule, BrowserAnimationsModule, SectionPortfolioModule,
-    ScrollToModule.forRoot()
+    ScrollToDirective
   ],
   providers: [WindowRef, SectionService],
   bootstrap: [AppComponent]

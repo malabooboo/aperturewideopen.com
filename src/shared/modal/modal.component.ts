@@ -16,12 +16,15 @@ import {WindowRef} from '../../services/window-ref.service';
  */
 const SCROLL_LOCKED = 'scroll-locked';
 
+const SAFE_YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const SAFE_PHOTO_ID = /^[A-Za-z0-9_-]+$/;
+
 /**
  * Component which handles the opening and closing of modals on the site.
  */
 @Component({
-  moduleId: module.id,
   selector: 'modal',
+  standalone: false,
   templateUrl: './modal.component.ng.html',
   styleUrls: ['./modal.component.scss']
 })
@@ -52,6 +55,10 @@ export class ModalComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
+    if (!this.el) {
+      return;
+    }
+
     this.modalSubscription = this.modalService.modalSubject.subscribe(
       modalInfo => {
         if (
@@ -60,17 +67,25 @@ export class ModalComponent implements OnInit, OnDestroy {
         ) {
           this.isOpen = true;
           if (this.modaltype === 'video') {
-            this.youtubeIframe.nativeElement.src = this.getYoutubeUrl();
+            if (this.youtubeIframe) {
+              this.youtubeIframe.nativeElement.src = this.getYoutubeUrl();
+            }
           } else if (this.modaltype === 'photo') {
-            this.imgEl.nativeElement.src = this.getImgUrl();
+            if (this.imgEl) {
+              this.imgEl.nativeElement.src = this.getImgUrl();
+            }
           }
           this.lockScroll();
         } else {
           this.isOpen = false;
           if (this.modaltype === 'video') {
-            this.youtubeIframe.nativeElement.src = '';
+            if (this.youtubeIframe) {
+              this.youtubeIframe.nativeElement.src = '';
+            }
           } else if (this.modaltype === 'photo') {
-            this.imgEl.nativeElement.src = '';
+            if (this.imgEl) {
+              this.imgEl.nativeElement.src = '';
+            }
           }
         }
       }
@@ -78,13 +93,19 @@ export class ModalComponent implements OnInit, OnDestroy {
   }
 
   private getYoutubeUrl(): string {
-    return `https://www.youtube.com/embed/${
+    if (!this.youtubeid || !SAFE_YOUTUBE_ID.test(this.youtubeid)) {
+      return '';
+    }
+    return `https://www.youtube.com/embed/${encodeURIComponent(
       this.youtubeid
-    }?ecver=1&enablejsapi=1`;
+    )}?ecver=1&enablejsapi=1`;
   }
 
   private getImgUrl(): string {
-    return `/assets/images/${this.photoid}-full.jpg`;
+    if (!this.photoid || !SAFE_PHOTO_ID.test(this.photoid)) {
+      return '';
+    }
+    return `/assets/images/${encodeURIComponent(this.photoid)}-full.jpg`;
   }
 
   /**

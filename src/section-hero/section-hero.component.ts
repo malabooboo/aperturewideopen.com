@@ -21,6 +21,7 @@ const TOTAL_STEPS = 3;
 
 @Component({
   selector: 'section-hero',
+  standalone: false,
   templateUrl: './section-hero.component.html',
   styleUrls: ['./section-hero.component.scss'],
   animations: [
